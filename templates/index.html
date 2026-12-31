@@ -1,172 +1,739 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EKS-Project-Flask-MySql App</title>
+
+    <title>DevOps Project | Successfully Completed</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
     <style>
-        body, h1, p, form, input {
+        * {
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            box-sizing: border-box;
         }
 
         body {
-            background-color: #121212;
-            color: #e0e0e0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            font-family: 'Inter', sans-serif;
+            background: #080b18;
+            color: #ffffff;
             min-height: 100vh;
-            overflow: hidden;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: #713cff;
+            filter: blur(180px);
+            opacity: 0.18;
+            top: -180px;
+            left: -150px;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            background: #00c6ff;
+            filter: blur(180px);
+            opacity: 0.13;
+            bottom: -180px;
+            right: -120px;
+            z-index: -1;
         }
 
         .container {
-            max-width: 800px;
-            width: 100%;
-            margin: 20px auto;
-            padding: 30px;
-            background-colP0+r\P0+r\or: #1e1e1e;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            border-radius: 10px;
-            transition: box-shadow 0.3s ease, transform 0.3s ease;
+            max-width: 1050px;
+            width: 92%;
+            margin: auto;
+            padding: 35px 0 60px;
         }
 
-        .container:hover {
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
-            transform: translateY(-5px);
-        }
-
-        h1 {
-            color: #ff9800;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #333;
-            padding-bottom: 10px;
-            text-align: center;
-            font-size: 1.8rem;
-        }
-
-        p {
-            color: #ccc;
-            margin-bottom: 15px;
-            font-size: 1rem;
-        }
-
-        form {
+        .navbar {
             display: flex;
-            flex-direction: column;
-            gap: 15px;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 22px;
+            border: 1px solid #252b46;
+            background: rgba(20, 25, 48, 0.8);
+            border-radius: 14px;
+            margin-bottom: 55px;
         }
 
-        input[type="text"] {
-            padding: 12px;
-            border: 1px solid #333;
-            background-color: #2c2c2c;
-            color: #fff;
-            border-radius: 4px;
+        .logo {
+            font-size: 21px;
+            font-weight: 900;
+            background: linear-gradient(90deg, #ff9a44, #ff4d9d);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .nav-label {
+            color: #aeb8d8;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .success-badge {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            background: rgba(0, 255, 160, 0.08);
+            border: 1px solid rgba(0, 255, 160, 0.3);
+            color: #00efa9;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 55px);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ffb347, #ff5e9c, #9b8cff);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: #a9b2cf;
             font-size: 16px;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            line-height: 1.8;
         }
 
-        input[type="text"]:hover, input[type="text"]:focus {
-            border-color: #ff9800;
-            box-shadow: 0 0 8px rgba(255, 152, 0, 0.25);
+        .mentor-card {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 35px;
+            border: 1px solid #303858;
+            border-radius: 24px;
+            background: linear-gradient(
+                145deg,
+                rgba(30, 38, 72, 0.95),
+                rgba(14, 19, 40, 0.95)
+            );
+            box-shadow: 0 20px 70px rgba(0,0,0,0.3);
+            text-align: center;
         }
 
-        input[type="submit"] {
-            padding: 12px 20px;
-            background: linear-gradient(135deg, #ff9800, #e65100);
-            color: #fff;
+        .mentor-image {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #ff9c55;
+            padding: 5px;
+            background: #171d35;
+            box-shadow: 0 0 35px rgba(255, 139, 75, 0.3);
+            transition: transform 0.4s ease;
+        }
+
+        .mentor-image:hover {
+            transform: scale(1.06);
+        }
+
+        .mentor-card h2 {
+            margin-top: 22px;
+            font-size: 28px;
+        }
+
+        .mentor-role {
+            color: #ffad65;
+            margin: 10px 0 18px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .mentor-description {
+            color: #b7c0da;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: auto;
+            font-size: 14px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .tech-stack span {
+            padding: 9px 15px;
+            background: #242d50;
+            border: 1px solid #3a466c;
+            color: #cbd6ff;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 55px 0 25px;
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .section-title span {
+            color: #ff9c55;
+        }
+
+        .interaction-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .interaction-card {
+            background: rgba(23, 30, 57, 0.9);
+            border: 1px solid #303858;
+            border-radius: 18px;
+            padding: 28px;
+            transition: 0.3s ease;
+        }
+
+        .interaction-card:hover {
+            transform: translateY(-5px);
+            border-color: #a17aff;
+            box-shadow: 0 12px 35px rgba(99, 75, 255, 0.12);
+        }
+
+        .interaction-card h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .interaction-card p {
+            color: #aab4d1;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .like-button {
             border: none;
-            border-radius: 4px;
+            background: linear-gradient(135deg, #ff4d79, #ff8c69);
+            color: white;
+            padding: 13px 25px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
             cursor: pointer;
-            transition: background 0.3s ease, transform 0.3s ease, box-shP0+r\P0+r\P0+r\P0+r\P0+r\adow 0.3s ease;
-            font-size: 16px;
+            transition: 0.3s;
         }
 
-        input[type="submit"]:hover {
-            background: linear-gradient(135deg, #e65100, #ff9800);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            transform: translateY(-2px);
+        .like-button:hover {
+            transform: scale(1.06);
+            box-shadow: 0 5px 25px rgba(255, 77, 121, 0.3);
         }
 
-        input[type="submit"]:active {
-            transform: translateY(0);
-            box-shadow: none;
+        .like-button.liked {
+            background: linear-gradient(135deg, #b83264, #ed638d);
         }
 
-        @media (max-width: 600px) {
+        .like-count {
+            display: inline-block;
+            margin-left: 12px;
+            color: #ff9bb8;
+            font-weight: 700;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #394365;
+            border-radius: 10px;
+            outline: none;
+            background: #10172e;
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            margin-bottom: 13px;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #a17aff;
+            box-shadow: 0 0 12px rgba(161, 122, 255, 0.15);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-button {
+            border: none;
+            padding: 13px 24px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #7b61ff, #00b9ee);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 185, 238, 0.25);
+        }
+
+        .stars {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .star {
+            font-size: 29px;
+            color: #4a5270;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .star.active {
+            color: #ffbd4a;
+        }
+
+        .messages {
+            margin-top: 25px;
+        }
+
+        .messages p {
+            background: #1a2342;
+            border: 1px solid #303858;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            color: #dce3ff;
+            overflow-wrap: anywhere;
+            text-align: left;
+        }
+
+        .feedback-status {
+            color: #00efa9;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 25px;
+            border-top: 1px solid #29304d;
+            color: #8792b2;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        .footer strong {
+            color: #ffad65;
+        }
+
+        @media(max-width: 650px) {
+            .interaction-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mentor-card {
+                padding: 25px 18px;
+            }
+
+            .navbar {
+                margin-bottom: 35px;
+            }
+
+            .nav-label {
+                font-size: 10px;
+            }
+
+            .mentor-image {
+                width: 155px;
+                height: 155px;
+            }
+
             .container {
-                padding: 20px;
-                margin: 10px;
-            }
-
-            h1 {
-                font-size: 1.5rem;
-            }
-
-            p {
-                font-size: 0.9rem;
-            }
-
-            input[type="text"], input[type="submit"] {
-                font-size: 14px;
+                width: 94%;
             }
         }
     </style>
 </head>
 
 <body>
-    <div class="container" align="center">
-        <h1>Congratulations!! DevOps Projects Successfully Completed!!<br><br>This is your Reyaz Sir!!   Start Commenting now !!</h1>
-		<br><align=center>
-		<img src="{{url_for('static', filename='sir.jpg')}}" align="middle" width="300" height="300" />
-		
-		<h2>Reyaz Shaik is an experienced AWS Solutions Architect with proven track record in
-		Solution Design for Cloud Technologies in IT infrastructure functions with DevOps methodolgies . </h2>
+
+<div class="container">
+
+    <nav class="navbar">
+        <div class="logo">DEVOPS PROJECT</div>
+        <div class="nav-label">CLOUD • AUTOMATION • INNOVATION</div>
+    </nav>
+
+    <section class="hero">
+
+        <div class="success-badge">
+            ✨ PROJECT SUCCESSFULLY COMPLETED
+        </div>
+
+        <h1>
+            Congratulations!<br>
+            DevOps Journey Completed 🚀
+        </h1>
+
+        <p>
+            Great achievements begin with great learning.<br>
+            Welcome to the project celebration page!
+        </p>
+
+    </section>
+
+    <section class="mentor-card">
+
+        <img
+            src="{{ url_for('static', filename='raj.jpg') }}"
+            alt="Yuvraj Singh"
+            class="mentor-image"
+        >
+
+        <h2>Yuvraj Singh</h2>
+
+        <div class="mentor-role">
+            CLOUD & DEVOPS ENTHUSIAST
+        </div>
+
+        <p class="mentor-description">
+           Hi, I'm Yuvraj Singh! 👋 An aspiring Cloud & DevOps Engineer
+           passionate about AWS, Kubernetes, Docker, Jenkins, and automation.
+           I love building real-world projects, exploring new technologies,
+           solving technical challenges, and continuously growing my skills
+           in the world of Cloud Computing and DevOps. 🚀
+        </p>
+
+        <div class="tech-stack">
+            <span>AWS</span>
+            <span>Docker</span>
+            <span>Kubernetes</span>
+            <span>Jenkins</span>
+            <span>Python</span>
+            <span>MySQL</span>
+            <span>DevOps</span>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">
+        Share Your <span>Experience</span> 💬
+    </h2>
+
+    <div class="interaction-grid">
+
+        <!-- LIKE SECTION -->
+
+        <div class="interaction-card">
+
+            <h3>❤️ Show Some Love</h3>
+
+            <p>
+                Enjoyed this project? Give it a like
+                and appreciate the hard work!
+            </p>
+
+            <button class="like-button" id="likeButton">
+                ❤️ Like Project
+            </button>
+
+            <span class="like-count" id="likeCount">0 Likes</span>
+
+        </div>
+
+        <!-- FEEDBACK SECTION -->
+
+        <div class="interaction-card">
+
+            <h3>⭐ Give Your Feedback</h3>
+
+            <p>
+                How was your experience with this
+                DevOps project?
+            </p>
+
+            <div class="stars" id="stars">
+                <span class="star" data-rating="1">★</span>
+                <span class="star" data-rating="2">★</span>
+                <span class="star" data-rating="3">★</span>
+                <span class="star" data-rating="4">★</span>
+                <span class="star" data-rating="5">★</span>
+            </div>
+
+            <textarea id="feedbackText"
+                placeholder="Write your feedback here..."></textarea>
+
+            <button class="submit-button" id="feedbackButton">
+                Submit Feedback →
+            </button>
+
+            <div class="feedback-status" id="feedbackStatus"></div>
+
+        </div>
+
+    </div>
+
+    <!-- COMMENT SECTION -->
+
+    <h2 class="section-title">
+        Community <span>Comments</span> 💬
+    </h2>
+
+    <div class="interaction-card">
+
+        <h3>Leave a Comment</h3>
+
+        <p>
+            Share your thoughts, appreciation or suggestions
+            with the community.
+        </p>
+
+        <form id="messageForm">
+
+            <input
+                type="text"
+                name="new_message"
+                placeholder="Write your comment..."
+                maxlength="500"
+                required
+            >
+
+            <button type="submit" class="submit-button">
+                Post Comment →
+            </button>
+
+        </form>
+
         <div class="messages">
+
             {% for message in messages %}
                 <p>{{ message[0] }}</p>
             {% endfor %}
+
         </div>
 
-        <form id="messageForm">
-            <input type="text" name="new_message" placeholder="Enter a new message">
-            <input type="submit" value="Comment">
-        </form>
     </div>
 
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script>
-        $(document).ready(function() {
-            $("#messageForm").on("submit", function(event) {
-                event.preventDefault(); // Prevent the form from submitting the traditional way
+    <footer class="footer">
 
-                $.ajax({
-                    url: "/submit",
-                    type: "POST",
-                    data: {
-                        new_message: $("input[name='new_message']").val()
-                    },
-                    success: function(response) {
-                        if (response && response.message) {
-                            // Append the new message to the list of messages
-                            $(".messages").append("<p>" + response.message + "</p>");
-                            // Clear the input field
-                            $("input[name='new_message']").val("");
-                        } else {
-                            console.error("Unexpected response format:", response);
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        console.error("AJAX Error:", status, error);
-                    }
-                });
+        <p>
+            Built with ❤️ and powered by
+            <strong>AWS & DevOps Technologies</strong>
+        </p>
+
+        <p>
+            Flask | MySQL | Kubernetes | Docker | Jenkins
+        </p>
+
+        <p>© 2026 DevOps Project. All Rights Reserved.</p>
+
+    </footer>
+
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+
+    // LIKE BUTTON
+
+    const likeButton = document.getElementById("likeButton");
+    const likeCount = document.getElementById("likeCount");
+
+    let likes = Number(localStorage.getItem("projectLikes") || 0);
+    let liked = localStorage.getItem("projectLiked") === "true";
+
+    function updateLikes() {
+        likeCount.textContent = likes + (likes === 1 ? " Like" : " Likes");
+        likeButton.classList.toggle("liked", liked);
+        likeButton.textContent = liked ? "❤️ Liked" : "❤️ Like Project";
+    }
+
+    likeButton.addEventListener("click", function() {
+
+        if (liked) {
+            likes = Math.max(0, likes - 1);
+            liked = false;
+        } else {
+            likes++;
+            liked = true;
+        }
+
+        localStorage.setItem("projectLikes", likes);
+        localStorage.setItem("projectLiked", liked);
+
+        updateLikes();
+
+    });
+
+    updateLikes();
+
+
+    // STAR RATING
+
+    let selectedRating = 0;
+
+    const stars = document.querySelectorAll(".star");
+
+    stars.forEach(function(star) {
+
+        star.addEventListener("click", function() {
+
+            selectedRating = Number(this.dataset.rating);
+
+            stars.forEach(function(item) {
+                item.classList.toggle(
+                    "active",
+                    Number(item.dataset.rating) <= selectedRating
+                );
             });
+
         });
-    </script>
+
+    });
+
+
+    // FEEDBACK - USE EXISTING FLASK ENDPOINT
+
+    $("#feedbackButton").on("click", function() {
+
+        const feedback = $("#feedbackText").val().trim();
+
+        if (!selectedRating) {
+            alert("Please select a star rating!");
+            return;
+        }
+
+        if (!feedback) {
+            alert("Please enter your feedback!");
+            return;
+        }
+
+        const message = "Feedback (" + selectedRating +
+                        "/5 Stars): " + feedback;
+
+        $.ajax({
+            url: "/submit",
+            type: "POST",
+            data: {
+                new_message: message
+            },
+
+            success: function(response) {
+
+                if (response && response.message) {
+
+                    $(".messages").append(
+                        $("<p>").text(response.message)
+                    );
+
+                    $("#feedbackText").val("");
+                    selectedRating = 0;
+
+                    stars.forEach(function(star) {
+                        star.classList.remove("active");
+                    });
+
+                    $("#feedbackStatus").text(
+                        "Thank you! Your feedback was submitted."
+                    );
+
+                } else {
+                    alert("Unexpected server response.");
+                }
+
+            },
+
+            error: function() {
+                alert("Unable to submit feedback. Please try again.");
+            }
+
+        });
+
+    });
+
+
+    // EXISTING COMMENT FUNCTIONALITY
+
+    $(document).ready(function() {
+
+        $("#messageForm").on("submit", function(event) {
+
+            event.preventDefault();
+
+            const message = $("input[name='new_message']")
+                .val().trim();
+
+            if (!message) {
+                alert("Please enter a comment!");
+                return;
+            }
+
+            $.ajax({
+
+                url: "/submit",
+                type: "POST",
+
+                data: {
+                    new_message: message
+                },
+
+                success: function(response) {
+
+                    if (response && response.message) {
+
+                        $(".messages").append(
+                            $("<p>").text(response.message)
+                        );
+
+                        $("input[name='new_message']").val("");
+
+                    } else {
+                        alert("Unexpected server response.");
+                    }
+
+                },
+
+                error: function() {
+                    alert("Comment submission failed!");
+                }
+
+            });
+
+        });
+
+    });
+
+</script>
+
 </body>
-
 </html>
-
