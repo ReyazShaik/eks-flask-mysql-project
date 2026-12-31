@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: two-tier-app
-          image: yuvraj715/eks-flask-mysql-project:latest
+          image: yuvraj715/raj-eks-flask-mysql-project:latest
           env:
             - name: MYSQL_HOST
               value: mysql          # this is your mysql's service clusture IP, Make sure to change it with yours
